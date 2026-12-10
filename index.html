@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Follow Your Stomach — NYC</title>
+<style>
+:root{--ink:#10202a;--navy:#101d27;--blue:#b9d9ea;--blue2:#dcecf5;--white:#f7f8f5;--muted:#637985;--accent:#69c6ef}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#e8e9e2;color:var(--ink)}
+header{padding:38px 6vw 24px;background:#d9dcea;border-bottom:1px solid #b6bdcc}
+.logo{font-size:clamp(42px,8vw,92px);font-weight:700;letter-spacing:-.08em;line-height:.85}
+.tag{margin-top:14px;text-transform:uppercase;letter-spacing:.2em;font-size:11px}
+nav{display:flex;gap:28px;margin-top:30px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+nav a{color:inherit;text-decoration:none}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;min-height:600px}
+.panel{padding:48px 6vw}.panel.dark{background:#0f1c25;color:#fff}
+.eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:11px;font-weight:700;color:#75bddd}
+h1{font-size:clamp(54px,8vw,110px);line-height:.85;letter-spacing:-.07em;margin:24px 0}
+.lede{font-size:17px;line-height:1.5;max-width:510px;color:#cbd8df}
+.cta{display:inline-flex;align-items:center;gap:12px;background:#d7eaf4;color:#10202a;padding:15px 20px;margin-top:28px;text-decoration:none;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.12em}
+.cta span{font-size:20px}
+.map-wrap{position:relative;min-height:600px;overflow:hidden;background:#111f2a}
+.map{position:absolute;inset:0;background:linear-gradient(28deg,transparent 0 18%,#263d4b 18.2% 18.7%,transparent 18.9% 43%,#263d4b 43.2% 43.7%,transparent 44%),linear-gradient(102deg,transparent 0 23%,#263d4b 23.2% 23.7%,transparent 24% 67%,#263d4b 67.2% 67.7%,transparent 68%),linear-gradient(153deg,transparent 0 39%,#263d4b 39.2% 39.7%,transparent 40% 74%,#263d4b 74.2% 74.7%,transparent 75%),radial-gradient(circle at 28% 38%,#19303d 0 18%,transparent 18.2%),radial-gradient(circle at 74% 60%,#19303d 0 25%,transparent 25.2%),#0e1a23}
+.map:after{content:"";position:absolute;inset:0;opacity:.38;background-image:linear-gradient(90deg,transparent 96%,#345260 97%),linear-gradient(0deg,transparent 96%,#345260 97%);background-size:38px 38px}
+.map-title{position:absolute;top:28px;left:30px;color:white;font-size:15px;font-weight:700;z-index:2}
+.pin{position:absolute;width:20px;height:20px;border:2px solid #69c6ef;border-radius:50% 50% 50% 0;transform:rotate(-45deg);z-index:3;box-shadow:0 0 20px #69c6ef}
+.pin:after{content:"";position:absolute;width:5px;height:5px;background:#69c6ef;border-radius:50%;top:5px;left:5px}
+.p1{left:25%;top:28%}.p2{left:48%;top:54%}.p3{left:69%;top:34%}.p4{left:78%;top:72%}.p5{left:42%;top:76%}
+.section{padding:70px 6vw}.section.blue{background:#bcdbea}
+.section h2{font-size:clamp(40px,6vw,78px);letter-spacing:-.06em;margin:0 0 14px}
+.section p{max-width:680px;line-height:1.6}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0}
+.filter{border:1px solid #567786;background:transparent;padding:12px 16px;cursor:pointer;text-transform:uppercase;font-size:11px;letter-spacing:.12em}
+.filter.active{background:#10202a;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#f8f8f4;min-height:310px;border:1px solid #a6b7bd;display:flex;flex-direction:column}
+.card-img{height:190px;background:linear-gradient(135deg,#7c9b88,#d4d0b9 55%,#8d684c);position:relative;overflow:hidden}
+.card-img:before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f3f0cf 0 12%,#8d9e58 13% 27%,#d56e3d 28% 38%,#526f45 39% 53%,#c9aa62 54%);top:5px;left:50%;transform:translateX(-50%);filter:saturate(.85)}
+.card-body{padding:18px;display:flex;justify-content:space-between;gap:15px}.card h3{margin:0 0 7px;font-size:20px}
+.meta{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#637985}.price{font-weight:700}
+.review{background:#10202a;color:white;padding:55px 6vw;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.review h2{font-size:clamp(38px,5vw,68px);letter-spacing:-.06em;margin:0}
+.review form{display:flex;flex-direction:column;gap:12px}
+input,textarea{background:transparent;border:1px solid #607c89;color:#fff;padding:15px}textarea{min-height:110px;resize:vertical}
+.submit{background:#c8e2ee;border:0;padding:16px;text-transform:uppercase;letter-spacing:.12em;font-weight:700;cursor:pointer}
+footer{padding:25px 6vw;background:#d9dcea;font-size:10px;text-transform:uppercase;letter-spacing:.15em;display:flex;justify-content:space-between}
+@media(max-width:800px){.hero,.review{grid-template-columns:1fr}.map-wrap{min-height:430px}.grid{grid-template-columns:1fr}.panel{border-right:0}nav{gap:15px;flex-wrap:wrap}footer{flex-direction:column;gap:10px}}
+
+.statline{font-size:clamp(22px,3vw,36px);font-weight:bold;max-width:560px}.smallnote{font-size:12px;line-height:1.5;opacity:.8}.research{background:#d9dcea}.research figure{margin:24px 0 42px}.research img{width:100%;display:block;border:1px solid #a6b7bd}.research figcaption{font-size:13px;margin-top:12px;line-height:1.5}.research details{margin:12px 0 25px}.research summary{cursor:pointer;font-weight:bold}.section .eyebrow{color:#315d73}.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:20px 0}.controls select,.controls input{color:#10202a;background:#fff;border:1px solid #567786;padding:12px;font:inherit}.pin{cursor:pointer;background:#10202a}.pin.selected{background:#69c6ef;outline:3px solid white}.map-info{position:absolute;bottom:22px;left:22px;right:22px;background:#10202a;color:white;padding:18px;z-index:4;font-size:14px;line-height:1.5}.policy{background:#10202a;color:white}.policy .eyebrow{color:#75bddd}.policy-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:32px 0}.policy-grid article{border:1px solid #607c89;padding:24px}.policy-grid h3{font-size:28px;margin:0}.action{background:#bcdbea}.action button{margin:8px 8px 8px 0}.status{min-height:24px;font-size:14px}.card-img{display:none}.card{min-height:145px}.card-body{flex:1}.gapbox{border:1px solid #567786;padding:18px;margin:18px 0;background:#dcecf5}.gapbox h3{margin-top:0}.map-title{max-width:85%}.pin:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #e08b36;outline-offset:4px}@media(max-width:800px){.policy-grid{grid-template-columns:1fr}.controls select,.controls input{width:100%}}
+:root{--motion:#69c6ef} .viz{background:#101d27;color:#f7f8f5;padding:clamp(22px,5vw,55px);margin:24px 0;overflow:hidden}.viz h3{font-size:clamp(25px,4vw,48px);letter-spacing:-.05em;margin:12px 0}.big-number{font-size:clamp(64px,12vw,145px);font-weight:700;letter-spacing:-.09em;color:var(--motion);line-height:1}.track{height:24px;background:#344957;position:relative;margin:35px 0 8px}.segment{position:absolute;height:100%;background:var(--motion);transform:scaleX(0);transform-origin:left;transition:transform 1.3s cubic-bezier(.2,.8,.2,1)}.viz.live .segment{transform:scaleX(1)}.ticks{display:flex;justify-content:space-between;font-size:12px;color:#cbd8df}.viz details{margin-top:22px;color:#cbd8df}.viz summary{cursor:pointer}.viz button,.tool button{background:#d7eaf4;color:#10202a;border:0;padding:12px 16px;cursor:pointer;font-weight:bold}.tool{padding:25px;background:#dcecf5;color:#10202a;margin:24px 0}.tool label{display:block;font-weight:bold;margin:12px 0}.tool input[type=range]{width:100%;padding:0;accent-color:#287c9f;cursor:pointer}.tool output{font-size:clamp(32px,6vw,65px);font-weight:bold;letter-spacing:-.05em}.tool select{color:#10202a;background:white;padding:10px}.compare-row{display:grid;grid-template-columns:110px 1fr 55px;gap:12px;align-items:center;margin:14px 0}.compare-row button{padding:6px;text-align:left;background:transparent;border:0;text-decoration:underline}.compare-track{height:13px;background:#b8cbd5}.compare-fill{height:100%;background:#287c9f;transition:width .5s}.card{transition:transform .25s,box-shadow .25s}.card:hover{transform:translateY(-4px);box-shadow:0 10px 24px #10202a22}.price{white-space:nowrap}.price-meter{height:5px;background:#cbd8df;margin:0 18px 16px}.price-meter i{display:block;height:100%;background:#287c9f;transition:width .4s}.scenario-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.scenario-grid>div{border-top:1px solid #8199a7;padding-top:12px}.viz .note{font-size:13px;color:#cbd8df}.viz .threshold{position:absolute;left:36%;top:-12px;height:48px;width:3px;background:white;opacity:0;transition:opacity .5s .8s}.viz.live .threshold{opacity:1}@media(max-width:600px){.scenario-grid{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* Research graphics refresh */
+.evidence-redesign{background:#f3f0e9;color:#202c34}
+.evidence-redesign .eyebrow{color:#315d73}
+.evidence-intro{max-width:760px;font-size:17px}
+.evidence-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:36px 0 48px}
+.evidence-stat{padding:24px;background:#e2e8e9;border-top:3px solid #315d73;min-height:170px}
+.evidence-stat p{margin:10px 0 0;line-height:1.45;font-size:13px}
+.stat-value{font-size:clamp(42px,6vw,76px);font-weight:800;letter-spacing:-.07em;color:#315d73}
+.stat-unit{font-size:clamp(28px,4vw,48px);font-weight:800;color:#315d73}
+.evidence-grid{display:grid;grid-template-columns:1fr;gap:24px}
+.evidence-card{background:#faf9f5;border:1px solid #d2d0c9;padding:clamp(14px,2.5vw,26px);transition:transform .35s,box-shadow .35s;transition-delay:var(--delay,0ms)}
+.evidence-card:hover{transform:translateY(-5px);box-shadow:0 16px 35px #10202a18}
+.evidence-card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.evidence-index{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#315d73}
+.zoom-chart{border:1px solid #71838a;background:transparent;padding:9px 12px;cursor:pointer;font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+.zoom-chart:hover{background:#10202a;color:#fff}
+.chart-image-button{display:block;width:100%;padding:0;border:0;background:transparent;cursor:zoom-in}
+.chart-image-button img{display:block;width:100%;height:auto;border:1px solid #dedbd3;transition:filter .25s,transform .35s}
+.chart-image-button:hover img{filter:saturate(1.05);transform:scale(1.006)}
+.chart-caption{font-size:13px;margin:12px 0 0;color:#50616a}
+.evidence-caveat{font-size:12px;color:#53636a;max-width:850px;margin-top:24px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease;transition-delay:var(--delay,0ms)}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
+.chart-lightbox{position:fixed;inset:0;z-index:1000;background:#07121deF;display:grid;place-items:center;padding:4vw}
+.chart-lightbox[hidden]{display:none}
+.chart-lightbox img{max-width:100%;max-height:88vh;object-fit:contain;box-shadow:0 20px 60px #0008}
+.lightbox-close{position:absolute;right:22px;top:14px;border:1px solid #fff8;background:#10202a;color:#fff;font-size:32px;width:48px;height:48px;cursor:pointer}
+@media(max-width:760px){.evidence-stats{grid-template-columns:1fr}.evidence-stat{min-height:0}.evidence-card-head{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){.reveal,.evidence-card,.chart-image-button img{transition:none!important;transform:none!important}.reveal{opacity:1}}
+
+
+/* Interactive SVG research charts */
+.interactive-evidence{display:grid;grid-template-columns:1fr;gap:28px}
+.chart-card{padding:clamp(18px,3vw,32px)}
+.chart-heading{font-size:clamp(25px,4vw,42px);line-height:1.02;letter-spacing:-.045em;text-transform:uppercase;margin:12px 0 8px;color:#202c34;max-width:900px}
+.chart-subheading{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#56656c;margin:0 0 20px}
+.chart-instruction{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#68777c;text-align:right}
+.chart-wrap{position:relative;width:100%;overflow-x:auto;overflow-y:hidden}
+.data-chart{display:block;width:100%;min-width:560px;height:auto;overflow:visible}
+.grid-lines line{stroke:#d8d8d2;stroke-width:1}
+.axis-labels{font-family:Arial,sans-serif;font-size:13px;fill:#343d42}
+.area-fill{fill:#9baec5;opacity:.28}
+.line-draw{fill:none;stroke:#315d73;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1100;stroke-dashoffset:1100}
+.chart-card.is-visible .line-draw{animation:drawLine 1.8s cubic-bezier(.22,.7,.2,1) forwards}
+@keyframes drawLine{to{stroke-dashoffset:0}}
+.chart-point{cursor:pointer;outline:none}
+.chart-point circle{fill:#315d73;stroke:#f8f7f2;stroke-width:3;transition:r .2s,fill .2s}
+.chart-point text{font-size:15px;font-weight:700;fill:#315d73;text-anchor:middle;pointer-events:none}
+.chart-point:hover circle,.chart-point:focus circle,.chart-point.is-selected circle{r:10;fill:#b36c43}
+.chart-controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+.series-toggle,.borough-chip{border:1px solid #aab4b4;background:transparent;color:#25353d;padding:9px 12px;font:inherit;font-size:11px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.series-toggle:hover,.borough-chip:hover,.series-toggle.is-active,.borough-chip.is-active{background:#233f52;color:#fff;border-color:#233f52}
+.legend-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:#aab7d0}
+.closures-dot{background:#315d73}
+.bar-series rect{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);transition:opacity .25s}
+.chart-card.is-visible .bar-series rect{animation:growBar .85s cubic-bezier(.2,.75,.25,1) forwards}
+.bar-series rect:nth-child(2){animation-delay:.08s}.bar-series rect:nth-child(3){animation-delay:.16s}.bar-series rect:nth-child(4){animation-delay:.24s}.bar-series rect:nth-child(5){animation-delay:.32s}
+@keyframes growBar{to{transform:scaleY(1)}}
+.openings-series rect{fill:#aab7d0}.closures-series rect{fill:#315d73}
+.bar-series.is-hidden{display:none}
+.chart-bar{cursor:pointer;outline:none;transition:filter .2s}
+.chart-bar:hover,.chart-bar:focus{filter:brightness(1.22);stroke:#172c39;stroke-width:2}
+.chart-note{font-size:12px;line-height:1.5;color:#5d6b70;margin:12px 0}
+.chart-takeaway{display:flex;align-items:center;gap:16px;border-top:1px solid #c8cbc5;margin-top:18px;padding-top:16px}
+.chart-takeaway strong{font-size:clamp(34px,5vw,54px);letter-spacing:-.06em;color:#315d73;white-space:nowrap}
+.chart-takeaway span{font-size:12px;line-height:1.4;max-width:330px;color:#526168}
+.benchmark-line{stroke:#ad7957;stroke-width:2;stroke-dasharray:7 6}
+.benchmark-label{font-size:11px;letter-spacing:.08em;fill:#986c4e;font-weight:700}
+.borough-bar{cursor:pointer;outline:none;opacity:.88;transition:opacity .25s,filter .25s}
+.borough-bar rect{fill:#9baec5;transition:fill .25s}
+.borough-bar:first-of-type rect{fill:#315d73}
+.borough-bar text{font-size:15px;font-weight:700;fill:#263945}
+.borough-bar:hover,.borough-bar:focus,.borough-bar.is-selected{opacity:1;filter:drop-shadow(0 3px 3px #1d344022)}
+.borough-bar.is-selected rect{fill:#b36c43}
+.borough-bar.is-muted{opacity:.18}
+.chart-tooltip{position:fixed;z-index:1200;max-width:260px;background:#142a38;color:#fff;padding:12px 14px;box-shadow:0 8px 28px #07121d35;pointer-events:none;font-size:12px;line-height:1.5;border-left:3px solid #c58c65}
+.chart-tooltip strong{display:block;font-size:13px;margin-bottom:3px}
+.chart-tooltip[hidden]{display:none}
+@media(max-width:700px){.chart-instruction{max-width:45%}.chart-takeaway{align-items:flex-start}.data-chart{min-width:580px}}
+@media(prefers-reduced-motion:reduce){.line-draw{stroke-dashoffset:0!important;animation:none!important}.bar-series rect{transform:scaleY(1)!important;animation:none!important}.chart-point circle,.borough-bar,.chart-bar{transition:none!important}}
+
+
+/* Editorial sample directory */
+#places{background:#f3f0e9} #places>.eyebrow{color:#315d73} #places .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px} #places .card{border:1px solid #d5d5cb;background:#fffdf7;min-width:0;min-height:0;overflow:hidden;border-radius:3px} .sample-art{position:relative;background:var(--sample-bg);aspect-ratio:1.45;display:grid;place-items:center;overflow:hidden} .sample-art svg{width:85%;height:90%;transition:transform .35s ease} .card:hover .sample-art svg{transform:scale(1.07) rotate(-3deg)} .sample-index,.sample-stamp{position:absolute;font-size:9px;letter-spacing:.13em;font-weight:700;color:#263b35;z-index:1}.sample-index{top:12px;left:12px}.sample-stamp{bottom:10px;right:10px} #places .card-body{padding:18px 15px 8px;flex-direction:column;gap:12px} #places .card h3{font-size:clamp(19px,2vw,25px);letter-spacing:-.045em;line-height:1.05} #places .meta{font-size:10px;line-height:1.5} #places .card .smallnote{font-size:10px;margin:9px 0 0} #places .price{font-size:29px;letter-spacing:-.06em;color:#315d73} #places .price-meter{margin:0 15px 18px;height:4px} #places .tool,#places .gapbox{background:#e2e8e9;border:1px solid #c5d0d1;padding:24px} #places .controls{gap:12px} #places .controls label{font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:bold} #places .controls select,#places .controls input,#places .tool select{border:1px solid #b1bfc1;background:#fffdf7;border-radius:2px} #places .filter{border-radius:30px;padding:11px 18px} #places .status{font-size:11px;text-transform:uppercase;letter-spacing:.12em;margin:15px 0;color:#52666e} #places .compare-row{grid-template-columns:minmax(85px,120px) 1fr 40px} @media(max-width:1050px){#places .grid{grid-template-columns:repeat(2,minmax(0,1fr))}} @media(max-width:480px){#places .grid{gap:10px}#places .card-body{padding:12px 10px 6px}#places .card h3{font-size:19px}#places .price{font-size:25px}.sample-stamp{font-size:7px}.sample-index{font-size:8px}#places .tool{padding:16px}} 
+</style>
+</head>
+<body>
+<header>
+<div class="logo">follow your stomach</div>
+<div class="tag">NYC food discovery · neighborhood first</div>
+<nav><a href="#map">Enter NYC</a><a href="#places">Choose a place</a><a href="#story">Our idea</a><a href="#evidence">Research</a><a href="#policy">Solutions</a><a href="#review">Leave a review</a></nav>
+</header>
+<main>
+<section class="hero">
+<div class="panel dark"><div class="eyebrow">Follow your stomach</div><h1>MORE THAN<br/>1 IN 3.</h1><p class="statline">Working New Yorkers struggle to afford daily balanced meals.</p><p class="smallnote">Phase 1 research summary: over 36%; minimum reported threshold, not a neighborhood estimate.</p>
+<p class="lede">Discover real neighborhood food without letting your zip code decide what you can afford. Find meals, delis, groceries and local spots at the price that works for you.</p>
+<a class="cta" href="#map">Explore NYC <span>→</span></a></div>
+<div class="map-wrap" id="map"><div class="map"></div><div class="map-title">EXPLORE NYC / ILLUSTRATIVE MAP</div><button aria-label="Explore Bronx" class="pin p1" data-borough="Bronx" title="Bronx"></button><button aria-label="Explore Manhattan" class="pin p2" data-borough="Manhattan" title="Manhattan"></button><button aria-label="Explore Queens" class="pin p3" data-borough="Queens" title="Queens"></button><button aria-label="Explore Brooklyn" class="pin p4" data-borough="Brooklyn" title="Brooklyn"></button><button aria-label="Explore Staten Island" class="pin p5" data-borough="Staten Island" title="Staten Island"></button><div class="map-info" id="mapInfo">Select a pin to explore sample listings by borough. Schematic map, not geographic data.</div></div>
+</section>
+<section class="section blue" id="story"><div class="eyebrow">01 / The idea</div><h2>HUNGER SHOULDN'T<br/>DEPEND ON YOUR ZIP CODE.</h2><p>Every neighborhood deserves access to nutritious meals under $10. Rising ingredient costs and commercial rent put pressure on independent food businesses with thin profit margins. When businesses raise prices or close, workers and residents can lose convenient, affordable meal options. Follow Your Stomach connects food affordability with the survival of neighborhood businesses.</p></section>
+
+<section class="section research evidence-redesign" id="evidence">
+  <div class="eyebrow">02 / The evidence · NYC food access</div>
+  <h2>THE NUMBERS<br/>BEHIND THE TABLE.</h2>
+  <p class="evidence-intro">Food affordability is shaped by rising prices, pressure on neighborhood storefronts, and unequal access across the five boroughs. Explore the three research graphics below.</p>
+  <div class="evidence-stats" aria-label="Key figures from the research graphics">
+    <div class="evidence-stat reveal"><span class="stat-value" data-count="32.8" data-decimals="1">0</span><span class="stat-unit">%</span><p>Increase in food-away-from-home prices, 2019–2025</p></div>
+    <div class="evidence-stat reveal"><span class="stat-value" data-count="1092" data-decimals="0">0</span><p>Net storefront losses in Manhattan, 2020–2024</p></div>
+    <div class="evidence-stat reveal"><span class="stat-value" data-count="1.8" data-decimals="1">0</span><span class="stat-unit">×</span><p>Bronx food insecurity rate compared with Staten Island</p></div>
+  </div>
+
+  <div class="evidence-grid interactive-evidence">
+
+    <article class="evidence-card reveal chart-card" style="--delay:0ms">
+      <div class="evidence-card-head">
+        <span class="evidence-index">01 / Food inflation</span>
+        <span class="chart-instruction">Hover, tap, or focus a point to explore</span>
+      </div>
+      <h3 class="chart-heading">Eating out is becoming increasingly expensive</h3>
+      <p class="chart-subheading">NYC metro area · Food-away-from-home price index · 2019 = 100</p>
+      <div class="chart-wrap" data-chart="inflation">
+        <svg class="data-chart line-chart" viewBox="0 0 820 390" role="img" aria-labelledby="inflation-title inflation-desc">
+          <title id="inflation-title">Food-away-from-home price index, 2019 to 2025</title>
+          <desc id="inflation-desc">The index rises from 100 in 2019 to 132.8 in 2025.</desc>
+          <g class="grid-lines">
+            <line x1="76" y1="48" x2="780" y2="48"/><line x1="76" y1="96" x2="780" y2="96"/>
+            <line x1="76" y1="144" x2="780" y2="144"/><line x1="76" y1="192" x2="780" y2="192"/>
+            <line x1="76" y1="240" x2="780" y2="240"/><line x1="76" y1="288" x2="780" y2="288"/>
+          </g>
+          <g class="axis-labels">
+            <text x="58" y="53" text-anchor="end">140</text><text x="58" y="101" text-anchor="end">130</text>
+            <text x="58" y="149" text-anchor="end">120</text><text x="58" y="197" text-anchor="end">110</text>
+            <text x="58" y="245" text-anchor="end">100</text><text x="58" y="293" text-anchor="end">90</text>
+            <text x="100" y="326" text-anchor="middle">2019</text><text x="210" y="326" text-anchor="middle">2020</text>
+            <text x="320" y="326" text-anchor="middle">2021</text><text x="430" y="326" text-anchor="middle">2022</text>
+            <text x="540" y="326" text-anchor="middle">2023</text><text x="650" y="326" text-anchor="middle">2024</text>
+            <text x="760" y="326" text-anchor="middle">2025</text>
+          </g>
+          <path class="area-fill" d="M100 240 L210 223 L320 197 L430 162 L540 125 L650 96 L760 76 L760 288 L100 288 Z"/>
+          <path class="line-draw" d="M100 240 L210 223 L320 197 L430 162 L540 125 L650 96 L760 76"/>
+          <g class="chart-points">
+            <g class="chart-point" tabindex="0" role="button" aria-label="2019: index 100.0" data-tip="2019|Price index: 100.0|Baseline year"><circle cx="100" cy="240" r="7"/><text x="100" y="219">100.0</text></g>
+            <g class="chart-point" tabindex="0" role="button" aria-label="2020: index 103.6" data-tip="2020|Price index: 103.6|Up 3.6 points from 2019"><circle cx="210" cy="223" r="7"/><text x="210" y="202">103.6</text></g>
+            <g class="chart-point" tabindex="0" role="button" aria-label="2021: index 109.1" data-tip="2021|Price index: 109.1|Up 9.1 points from 2019"><circle cx="320" cy="197" r="7"/><text x="320" y="176">109.1</text></g>
+            <g class="chart-point" tabindex="0" role="button" aria-label="2022: index 116.4" data-tip="2022|Price index: 116.4|Up 16.4 points from 2019"><circle cx="430" cy="162" r="7"/><text x="430" y="141">116.4</text></g>
+            <g class="chart-point" tabindex="0" role="button" aria-label="2023: index 124.2" data-tip="2023|Price index: 124.2|Up 24.2 points from 2019"><circle cx="540" cy="125" r="7"/><text x="540" y="104">124.2</text></g>
+            <g class="chart-point" tabindex="0" role="button" aria-label="2024: index 128.7" data-tip="2024|Price index: 128.7|Up 28.7 points from 2019"><circle cx="650" cy="96" r="7"/><text x="650" y="75">128.7</text></g>
+            <g class="chart-point" tabindex="0" role="button" aria-label="2025: index 132.8" data-tip="2025|Price index: 132.8|32.8% above the 2019 baseline"><circle cx="760" cy="76" r="7"/><text x="760" y="55">132.8</text></g>
+          </g>
+        </svg>
+      </div>
+      <div class="chart-takeaway"><strong>+32.8%</strong><span>increase from the 2019 baseline to 2025</span></div>
+    </article>
+
+    <article class="evidence-card reveal chart-card" style="--delay:120ms">
+      <div class="evidence-card-head">
+        <span class="evidence-index">02 / Small-business pressure</span>
+        <span class="chart-instruction">Toggle categories · Hover bars for details</span>
+      </div>
+      <h3 class="chart-heading">Storefront closures outpace openings in three boroughs</h3>
+      <p class="chart-subheading">Storefront openings versus closures · 2020–2024</p>
+      <div class="chart-controls" role="group" aria-label="Show or hide chart categories">
+        <button class="series-toggle is-active" type="button" data-series="openings" aria-pressed="true"><i class="legend-dot openings-dot"></i>Openings</button>
+        <button class="series-toggle is-active" type="button" data-series="closures" aria-pressed="true"><i class="legend-dot closures-dot"></i>Closures</button>
+      </div>
+      <div class="chart-wrap" data-chart="storefronts">
+        <svg class="data-chart bar-chart" viewBox="0 0 820 410" role="img" aria-labelledby="store-title store-desc">
+          <title id="store-title">Storefront openings and closures by NYC borough</title>
+          <desc id="store-desc">Grouped bars compare openings and closures in the Bronx, Brooklyn, Manhattan, Queens, and Staten Island from 2020 to 2024.</desc>
+          <g class="grid-lines">
+            <line x1="76" y1="48" x2="790" y2="48"/><line x1="76" y1="105" x2="790" y2="105"/>
+            <line x1="76" y1="162" x2="790" y2="162"/><line x1="76" y1="219" x2="790" y2="219"/>
+            <line x1="76" y1="276" x2="790" y2="276"/><line x1="76" y1="333" x2="790" y2="333"/>
+          </g>
+          <g class="axis-labels">
+            <text x="62" y="53" text-anchor="end">18k</text><text x="62" y="110" text-anchor="end">14k</text>
+            <text x="62" y="167" text-anchor="end">10k</text><text x="62" y="224" text-anchor="end">6k</text>
+            <text x="62" y="281" text-anchor="end">2k</text><text x="62" y="338" text-anchor="end">0</text>
+            <text x="145" y="365" text-anchor="middle">Bronx</text><text x="285" y="365" text-anchor="middle">Brooklyn</text>
+            <text x="425" y="365" text-anchor="middle">Manhattan</text><text x="565" y="365" text-anchor="middle">Queens</text>
+            <text x="705" y="365" text-anchor="middle">Staten Island</text>
+          </g>
+          <g class="bar-series openings-series">
+            <rect class="chart-bar" tabindex="0" role="button" x="105" y="255" width="42" height="78" data-tip="Bronx · Openings|5,500 storefronts|2020–2024" aria-label="Bronx openings: 5,500"/>
+            <rect class="chart-bar" tabindex="0" role="button" x="245" y="118" width="42" height="215" data-tip="Brooklyn · Openings|15,100 storefronts|2020–2024" aria-label="Brooklyn openings: 15,100"/>
+            <rect class="chart-bar" tabindex="0" role="button" x="385" y="166" width="42" height="167" data-tip="Manhattan · Openings|11,700 storefronts|2020–2024" aria-label="Manhattan openings: 11,700"/>
+            <rect class="chart-bar" tabindex="0" role="button" x="525" y="175" width="42" height="158" data-tip="Queens · Openings|11,100 storefronts|2020–2024" aria-label="Queens openings: 11,100"/>
+            <rect class="chart-bar" tabindex="0" role="button" x="665" y="307" width="42" height="26" data-tip="Staten Island · Openings|1,800 storefronts|2020–2024" aria-label="Staten Island openings: 1,800"/>
+          </g>
+          <g class="bar-series closures-series">
+            <rect class="chart-bar" tabindex="0" role="button" x="151" y="251" width="42" height="82" data-tip="Bronx · Closures|5,800 storefronts|2020–2024" aria-label="Bronx closures: 5,800"/>
+            <rect class="chart-bar" tabindex="0" role="button" x="291" y="103" width="42" height="230" data-tip="Brooklyn · Closures|16,100 storefronts|2020–2024" aria-label="Brooklyn closures: 16,100"/>
+            <rect class="chart-bar" tabindex="0" role="button" x="431" y="151" width="42" height="182" data-tip="Manhattan · Closures|12,800 storefronts|2020–2024" aria-label="Manhattan closures: 12,800"/>
+            <rect class="chart-bar" tabindex="0" role="button" x="571" y="176" width="42" height="157" data-tip="Queens · Closures|11,000 storefronts|2020–2024" aria-label="Queens closures: 11,000"/>
+            <rect class="chart-bar" tabindex="0" role="button" x="711" y="309" width="42" height="24" data-tip="Staten Island · Closures|1,700 storefronts|2020–2024" aria-label="Staten Island closures: 1,700"/>
+          </g>
+        </svg>
+      </div>
+      <p class="chart-note">Select either legend control to isolate openings or closures. Select both to compare them again.</p>
+      <div class="chart-takeaway"><strong>1,092</strong><span>net storefront losses in Manhattan, as stated in the supplied graphic</span></div>
+    </article>
+
+    <article class="evidence-card reveal chart-card" style="--delay:240ms">
+      <div class="evidence-card-head">
+        <span class="evidence-index">03 / Geographic inequality</span>
+        <span class="chart-instruction">Select a borough to highlight it</span>
+      </div>
+      <h3 class="chart-heading">Food insecurity is not equally distributed across NYC</h3>
+      <p class="chart-subheading">Percentage of residents experiencing food insecurity · 2023</p>
+      <div class="chart-controls borough-controls" role="group" aria-label="Highlight a borough">
+        <button class="borough-chip is-active" type="button" data-borough="all" aria-pressed="true">All boroughs</button>
+        <button class="borough-chip" type="button" data-borough="Bronx" aria-pressed="false">Bronx</button>
+        <button class="borough-chip" type="button" data-borough="Brooklyn" aria-pressed="false">Brooklyn</button>
+        <button class="borough-chip" type="button" data-borough="Manhattan" aria-pressed="false">Manhattan</button>
+        <button class="borough-chip" type="button" data-borough="Queens" aria-pressed="false">Queens</button>
+        <button class="borough-chip" type="button" data-borough="Staten Island" aria-pressed="false">Staten Island</button>
+      </div>
+      <div class="chart-wrap" data-chart="food-access">
+        <svg class="data-chart horizontal-chart" viewBox="0 0 820 390" role="img" aria-labelledby="food-title food-desc">
+          <title id="food-title">Food insecurity rates by NYC borough</title>
+          <desc id="food-desc">Bronx 22.6%, Brooklyn 17.1%, Manhattan 16.5%, Queens 14.1%, Staten Island 12.5%. Citywide average shown as 16.8%.</desc>
+          <g class="grid-lines">
+            <line x1="180" y1="38" x2="180" y2="315"/><line x1="300" y1="38" x2="300" y2="315"/>
+            <line x1="420" y1="38" x2="420" y2="315"/><line x1="540" y1="38" x2="540" y2="315"/>
+            <line x1="660" y1="38" x2="660" y2="315"/><line x1="780" y1="38" x2="780" y2="315"/>
+          </g>
+          <line class="benchmark-line" x1="583.2" y1="30" x2="583.2" y2="315"/>
+          <text class="benchmark-label" x="583.2" y="20" text-anchor="middle">CITY AVG. 16.8%</text>
+          <g class="axis-labels">
+            <text x="162" y="82" text-anchor="end">Bronx</text><text x="162" y="132" text-anchor="end">Brooklyn</text>
+            <text x="162" y="182" text-anchor="end">Manhattan</text><text x="162" y="232" text-anchor="end">Queens</text>
+            <text x="162" y="282" text-anchor="end">Staten Island</text>
+            <text x="180" y="345" text-anchor="middle">0%</text><text x="300" y="345" text-anchor="middle">5%</text>
+            <text x="420" y="345" text-anchor="middle">10%</text><text x="540" y="345" text-anchor="middle">15%</text>
+            <text x="660" y="345" text-anchor="middle">20%</text><text x="780" y="345" text-anchor="middle">25%</text>
+          </g>
+          <g class="borough-bar" data-borough="Bronx" tabindex="0" role="button" aria-label="Bronx food insecurity: 22.6%" data-tip="Bronx|22.6% of residents|5.8 percentage points above citywide average"><rect x="180" y="55" width="542.4" height="32" rx="2"/><text x="733" y="78">22.6%</text></g>
+          <g class="borough-bar" data-borough="Brooklyn" tabindex="0" role="button" aria-label="Brooklyn food insecurity: 17.1%" data-tip="Brooklyn|17.1% of residents|0.3 points above citywide average"><rect x="180" y="105" width="410.4" height="32" rx="2"/><text x="601" y="128">17.1%</text></g>
+          <g class="borough-bar" data-borough="Manhattan" tabindex="0" role="button" aria-label="Manhattan food insecurity: 16.5%" data-tip="Manhattan|16.5% of residents|0.3 points below citywide average"><rect x="180" y="155" width="396" height="32" rx="2"/><text x="587" y="178">16.5%</text></g>
+          <g class="borough-bar" data-borough="Queens" tabindex="0" role="button" aria-label="Queens food insecurity: 14.1%" data-tip="Queens|14.1% of residents|2.7 points below citywide average"><rect x="180" y="205" width="338.4" height="32" rx="2"/><text x="529" y="228">14.1%</text></g>
+          <g class="borough-bar" data-borough="Staten Island" tabindex="0" role="button" aria-label="Staten Island food insecurity: 12.5%" data-tip="Staten Island|12.5% of residents|4.3 points below citywide average"><rect x="180" y="255" width="300" height="32" rx="2"/><text x="491" y="278">12.5%</text></g>
+        </svg>
+      </div>
+      <p class="chart-note" id="borough-insight" aria-live="polite">The Bronx has the highest rate shown: 22.6%, compared with the citywide average of 16.8%.</p>
+      <div class="chart-takeaway"><strong>1.8×</strong><span>The Bronx rate compared with Staten Island, based on the supplied figures</span></div>
+    </article>
+  </div>
+  <div class="chart-tooltip" id="chart-tooltip" role="status" aria-live="polite" hidden></div>
+
+  <p class="evidence-caveat">Figures and source notes are reproduced from the supplied research graphics. Check the cited underlying datasets and definitions before using these figures as independently verified estimates.</p>
+</section>
+<div class="chart-lightbox" id="chart-lightbox" role="dialog" aria-modal="true" aria-label="Expanded research graphic" hidden>
+  <button type="button" class="lightbox-close" aria-label="Close enlarged graphic">×</button>
+  <img alt="" src=""/>
+</div>
+<section class="section" id="places"><div class="eyebrow">03 / Explore food access</div><h2>WHAT ARE YOU<br/>CRAVING?</h2>
+<p>Explore a demonstration of how a neighborhood food finder could work. All listings and access gaps below are illustrative, not verified businesses or measured neighborhood conditions.</p><div class="controls"><label for="borough">Borough</label><select id="borough"><option>All boroughs</option><option>Manhattan</option><option>Bronx</option><option>Brooklyn</option><option>Queens</option><option>Staten Island</option></select><label for="search">Search</label><input id="search" placeholder="Meal or food type" type="search"/></div><div class="tool"><div class="eyebrow">Your food budget</div><label for="budget">Maximum price per item</label><output id="budgetValue">$20</output><input id="budget" max="20" min="2" step="1" type="range" value="20"/><p>Move the slider to show listings whose full price range fits your budget.</p><label for="sortPrice">Sort by price</label><select id="sortPrice"><option value="original">Original order</option><option value="low">Lowest maximum price</option><option value="high">Highest maximum price</option></select></div><div class="filters"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="under10">Under $10</button><button class="filter" data-filter="under20">Under $20</button><button class="filter" data-filter="grocery">Grocery</button><button class="filter" data-filter="deli">Deli</button></div>
+<div aria-live="polite" class="status" id="results"></div><div class="grid" id="cards">
+<article class="card" data-borough="Manhattan" data-max="8" data-type="deli"><div aria-hidden="true" class="sample-art" style="--sample-bg:#e9b69a"><span class="sample-index">FYS / 01</span><svg viewbox="0 0 240 175" xmlns="http://www.w3.org/2000/svg"><ellipse cx="120" cy="151" fill="#24372d" opacity=".12" rx="75" ry="9"></ellipse><path d="M60 28 Q125 0 180 38 L118 155 Z" fill="#d68b48"></path><path d="M68 39 Q125 17 169 44 L118 139 Z" fill="#f2d18a"></path><g fill="#a94c37"><circle cx="110" cy="60" r="10"></circle><circle cx="139" cy="65" r="9"></circle><circle cx="119" cy="100" r="9"></circle></g></svg><span class="sample-stamp">ILLUSTRATION</span></div><div class="card-body"><div><h3>Neighborhood Slice</h3><div class="meta">Manhattan · Pizza / deli</div><p class="smallnote">Illustrative listing</p></div><div class="price">$4–8</div></div><div aria-hidden="true" class="price-meter"><i></i></div></article><article class="card" data-borough="Bronx" data-max="6" data-type="grocery"><div aria-hidden="true" class="sample-art" style="--sample-bg:#c5d5ad"><span class="sample-index">FYS / 02</span><svg viewbox="0 0 240 175" xmlns="http://www.w3.org/2000/svg"><ellipse cx="120" cy="151" fill="#24372d" opacity=".12" rx="75" ry="9"></ellipse><g fill="#759451"><ellipse cx="95" cy="69" rx="25" ry="42" transform="rotate(-35 95 69)"></ellipse><ellipse cx="140" cy="60" rx="25" ry="42" transform="rotate(35 140 60)"></ellipse></g><g fill="#d77943"><circle cx="89" cy="112" r="27"></circle><circle cx="140" cy="105" r="30"></circle></g></svg><span class="sample-stamp">ILLUSTRATION</span></div><div class="card-body"><div><h3>Fresh Market</h3><div class="meta">Bronx · Produce / grocery</div><p class="smallnote">Illustrative listing</p></div><div class="price">$2–6</div></div><div aria-hidden="true" class="price-meter"><i></i></div></article><article class="card" data-borough="Manhattan" data-max="18" data-type="meal"><div aria-hidden="true" class="sample-art" style="--sample-bg:#d5dcb6"><span class="sample-index">FYS / 03</span><svg viewbox="0 0 240 175" xmlns="http://www.w3.org/2000/svg"><ellipse cx="120" cy="151" fill="#24372d" opacity=".12" rx="75" ry="9"></ellipse><circle cx="120" cy="87" fill="#faf2df" r="65"></circle><circle cx="120" cy="87" fill="#799858" r="53"></circle><ellipse cx="95" cy="65" fill="#e5c28a" rx="13" ry="8.450000000000001" transform="rotate(95 95 65)"></ellipse><ellipse cx="130" cy="57" fill="#63834e" rx="12" ry="7.800000000000001" transform="rotate(130 130 57)"></ellipse><ellipse cx="145" cy="90" fill="#a85d43" rx="15" ry="9.75" transform="rotate(145 145 90)"></ellipse><ellipse cx="100" cy="105" fill="#e7d6a5" rx="14" ry="9.1" transform="rotate(100 100 105)"></ellipse><ellipse cx="130" cy="117" fill="#67884e" rx="10" ry="6.5" transform="rotate(130 130 117)"></ellipse><ellipse cx="80" cy="87" fill="#a85d43" rx="9" ry="5.8500000000000005" transform="rotate(80 80 87)"></ellipse></svg><span class="sample-stamp">ILLUSTRATION</span></div><div class="card-body"><div><h3>Green Bowl</h3><div class="meta">Manhattan · Salad / prepared meal</div><p class="smallnote">Illustrative listing</p></div><div class="price">$10–18</div></div><div aria-hidden="true" class="price-meter"><i></i></div></article><article class="card" data-borough="Brooklyn" data-max="9" data-type="meal"><div aria-hidden="true" class="sample-art" style="--sample-bg:#e8c99a"><span class="sample-index">FYS / 04</span><svg viewbox="0 0 240 175" xmlns="http://www.w3.org/2000/svg"><ellipse cx="120" cy="151" fill="#24372d" opacity=".12" rx="75" ry="9"></ellipse><circle cx="120" cy="87" fill="#faf2df" r="65"></circle><circle cx="120" cy="87" fill="#d5b87b" r="53"></circle><ellipse cx="95" cy="65" fill="#e5c28a" rx="13" ry="8.450000000000001" transform="rotate(95 95 65)"></ellipse><ellipse cx="130" cy="57" fill="#63834e" rx="12" ry="7.800000000000001" transform="rotate(130 130 57)"></ellipse><ellipse cx="145" cy="90" fill="#a85d43" rx="15" ry="9.75" transform="rotate(145 145 90)"></ellipse><ellipse cx="100" cy="105" fill="#e7d6a5" rx="14" ry="9.1" transform="rotate(100 100 105)"></ellipse><ellipse cx="130" cy="117" fill="#67884e" rx="10" ry="6.5" transform="rotate(130 130 117)"></ellipse><ellipse cx="80" cy="87" fill="#a85d43" rx="9" ry="5.8500000000000005" transform="rotate(80 80 87)"></ellipse></svg><span class="sample-stamp">ILLUSTRATION</span></div><div class="card-body"><div><h3>Rice &amp; Beans</h3><div class="meta">Brooklyn · Prepared meal</div><p class="smallnote">Illustrative listing</p></div><div class="price">$7–9</div></div><div aria-hidden="true" class="price-meter"><i></i></div></article><article class="card" data-borough="Queens" data-max="8" data-type="meal"><div aria-hidden="true" class="sample-art" style="--sample-bg:#e6b18e"><span class="sample-index">FYS / 05</span><svg viewbox="0 0 240 175" xmlns="http://www.w3.org/2000/svg"><ellipse cx="120" cy="151" fill="#24372d" opacity=".12" rx="75" ry="9"></ellipse><circle cx="120" cy="87" fill="#faf2df" r="65"></circle><circle cx="120" cy="87" fill="#b96c43" r="53"></circle><ellipse cx="95" cy="65" fill="#e5c28a" rx="13" ry="8.450000000000001" transform="rotate(95 95 65)"></ellipse><ellipse cx="130" cy="57" fill="#63834e" rx="12" ry="7.800000000000001" transform="rotate(130 130 57)"></ellipse><ellipse cx="145" cy="90" fill="#a85d43" rx="15" ry="9.75" transform="rotate(145 145 90)"></ellipse><ellipse cx="100" cy="105" fill="#e7d6a5" rx="14" ry="9.1" transform="rotate(100 100 105)"></ellipse><ellipse cx="130" cy="117" fill="#67884e" rx="10" ry="6.5" transform="rotate(130 130 117)"></ellipse><ellipse cx="80" cy="87" fill="#a85d43" rx="9" ry="5.8500000000000005" transform="rotate(80 80 87)"></ellipse></svg><span class="sample-stamp">ILLUSTRATION</span></div><div class="card-body"><div><h3>Lentil Soup</h3><div class="meta">Queens · Prepared meal</div><p class="smallnote">Illustrative listing</p></div><div class="price">$6–8</div></div><div aria-hidden="true" class="price-meter"><i></i></div></article><article class="card" data-borough="Bronx" data-max="9" data-type="deli"><div aria-hidden="true" class="sample-art" style="--sample-bg:#e8d5ae"><span class="sample-index">FYS / 06</span><svg viewbox="0 0 240 175" xmlns="http://www.w3.org/2000/svg"><ellipse cx="120" cy="151" fill="#24372d" opacity=".12" rx="75" ry="9"></ellipse><path d="M55 75 Q120 5 185 75 Z" fill="#d9a25d"></path><path d="M55 82 Q75 65 95 82 T135 82 T185 82 L185 96 L55 96Z" fill="#688c4c"></path><rect fill="#b75e48" height="12" rx="6" width="130" x="55" y="98"></rect><path d="M55 114 H185 Q175 145 120 145 Q65 145 55 114" fill="#d9a25d"></path></svg><span class="sample-stamp">ILLUSTRATION</span></div><div class="card-body"><div><h3>Corner Deli</h3><div class="meta">Bronx · Sandwich / deli</div><p class="smallnote">Illustrative listing</p></div><div class="price">$6–9</div></div><div aria-hidden="true" class="price-meter"><i></i></div></article><article class="card" data-borough="Staten Island" data-max="8" data-type="grocery"><div aria-hidden="true" class="sample-art" style="--sample-bg:#c8d6b7"><span class="sample-index">FYS / 07</span><svg viewbox="0 0 240 175" xmlns="http://www.w3.org/2000/svg"><ellipse cx="120" cy="151" fill="#24372d" opacity=".12" rx="75" ry="9"></ellipse><g fill="#829957"><ellipse cx="85" cy="60" rx="23" ry="35"></ellipse><ellipse cx="145" cy="58" rx="23" ry="35"></ellipse></g><circle cx="120" cy="72" fill="#d57c48" r="27"></circle><path d="M55 85 H185 L165 145 H75Z" fill="#bd8b55"></path><path d="M85 92 L95 137 M115 92 V137 M145 92 L135 137" stroke="#e9c991" stroke-width="6"></path></svg><span class="sample-stamp">ILLUSTRATION</span></div><div class="card-body"><div><h3>Market Basket</h3><div class="meta">Staten Island · Produce / grocery</div><p class="smallnote">Illustrative listing</p></div><div class="price">$3–8</div></div><div aria-hidden="true" class="price-meter"><i></i></div></article><article class="card" data-borough="Brooklyn" data-max="14" data-type="meal"><div aria-hidden="true" class="sample-art" style="--sample-bg:#d8c6a9"><span class="sample-index">FYS / 08</span><svg viewbox="0 0 240 175" xmlns="http://www.w3.org/2000/svg"><ellipse cx="120" cy="151" fill="#24372d" opacity=".12" rx="75" ry="9"></ellipse><circle cx="120" cy="87" fill="#faf2df" r="65"></circle><circle cx="120" cy="87" fill="#c6a36a" r="53"></circle><ellipse cx="95" cy="65" fill="#e5c28a" rx="13" ry="8.450000000000001" transform="rotate(95 95 65)"></ellipse><ellipse cx="130" cy="57" fill="#63834e" rx="12" ry="7.800000000000001" transform="rotate(130 130 57)"></ellipse><ellipse cx="145" cy="90" fill="#a85d43" rx="15" ry="9.75" transform="rotate(145 145 90)"></ellipse><ellipse cx="100" cy="105" fill="#e7d6a5" rx="14" ry="9.1" transform="rotate(100 100 105)"></ellipse><ellipse cx="130" cy="117" fill="#67884e" rx="10" ry="6.5" transform="rotate(130 130 117)"></ellipse><ellipse cx="80" cy="87" fill="#a85d43" rx="9" ry="5.8500000000000005" transform="rotate(80 80 87)"></ellipse></svg><span class="sample-stamp">ILLUSTRATION</span></div><div class="card-body"><div><h3>Grain Bowl</h3><div class="meta">Brooklyn · Prepared meal</div><p class="smallnote">Illustrative listing</p></div><div class="price">$11–14</div></div><div aria-hidden="true" class="price-meter"><i></i></div></article></div><div aria-live="polite" class="gapbox" id="gap"></div><div class="tool"><h3>Compare boroughs</h3><p>Sample prepared meals within your selected budget. Click a borough to explore its listings. This is demo coverage, not measured access.</p><div id="compare"></div></div></section>
+<section class="section policy" id="policy"><div class="eyebrow">04 / The solution</div><h2>PROTECT THE PLACES<br/>THAT FEED US.</h2><div class="policy-grid"><article><h3>01 / Stabilize commercial rent</h3><p>Develop targeted lease-renewal protections for qualifying independent food businesses, with transparent rent increases and safeguards against displacement. Study legal authority and eligibility before implementation.</p></article><article><h3>02 / Reward affordable meals</h3><p>Offer grants or tax incentives to qualifying businesses that consistently provide nutritious meals under $10. Establish nutrition criteria, verify prices and prioritize underserved areas.</p></article></div><div class="tool"><div class="eyebrow">Interactive policy scenario</div><h3>What happens when rent goes up?</h3><p>Adjust a hypothetical business’s monthly rent and lease increase. Compare with an illustrative 5% cap, not an existing law or a specific campaign proposal.</p><label for="rent">Current monthly rent: <span id="rentLabel"></span></label><input id="rent" max="20000" min="1000" step="500" type="range" value="5000"/><label for="increase">Lease increase: <span id="increaseLabel"></span></label><input id="increase" max="50" min="0" type="range" value="30"/><div class="scenario-grid"><div>New monthly rent<br/><output id="newRent"></output></div><div>Annual savings with illustrative cap<br/><output id="savings"></output></div></div><hr/><h3>Could an incentive keep a meal under $10?</h3><label for="mealPrice">Hypothetical meal price: <span id="mealLabel"></span></label><input id="mealPrice" max="18" min="8" step="0.5" type="range" value="12"/><label for="subsidy">Per-meal incentive: <span id="subLabel"></span></label><input id="subsidy" max="8" min="0" step="0.5" type="range" value="3"/><output id="finalPrice"></output><p aria-live="polite" id="mealResult"></p><p>Illustration assumes the entire incentive is passed on to customers; not a forecast or verified nutrition assessment.</p></div></section><section class="section action" id="action"><div class="eyebrow">05 / The ask</div><h2>NYC, MAKE FOOD<br/>A PRIORITY.</h2><p>We ask the NYC Council and relevant city agencies to study and pilot targeted commercial rent stabilization and affordable-meal incentives, publish neighborhood food-access data, and evaluate whether these policies keep nutritious meals affordable and independent businesses open.</p><p>Affordable food supports workers, families and the local businesses that sustain our neighborhoods.</p><button class="submit" id="copyAsk">Copy message to policymakers</button><a class="cta" href="https://council.nyc.gov/districts/" rel="noopener" target="_blank">Find your council member →</a><div aria-live="polite" class="status" id="copyStatus"></div></section>
+<section class="review" id="review"><div><div class="eyebrow">06 / Leave a review</div><h2>YOU ATE.<br/>NOW TELL US.</h2><p>Help the next person follow their stomach.</p></div>
+<form onsubmit="event.preventDefault();alert('Thanks — this prototype does not store or send reviews.');"><input placeholder="Your name" required=""/><input placeholder="Place you visited" required=""/><textarea placeholder="Tell us what you found…" required=""></textarea><button class="submit">Submit review →</button></form></section>
+</main>
+<footer><span>Follow Your Stomach — NYC</span><span>Protect · Preserve · Feed NYC</span></footer>
+<script>
+const buttons=[...document.querySelectorAll('.filter')],cards=[...document.querySelectorAll('.card')],borough=document.querySelector('#borough'),search=document.querySelector('#search');let filter='all';
+function update(){let shown=0;cards.forEach(c=>{let ok=(+c.dataset.max<=+document.querySelector('#budget').value)&&(borough.value==='All boroughs'||c.dataset.borough===borough.value)&&(!search.value||c.textContent.toLowerCase().includes(search.value.toLowerCase()))&&(filter==='all'||(filter==='under10'&&+c.dataset.max<10)||(filter==='under20'&&+c.dataset.max<20)||c.dataset.type===filter);c.style.display=ok?'flex':'none';if(ok)shown++});document.querySelector('#results').textContent=shown+' sample options shown';let local=cards.filter(c=>borough.value==='All boroughs'||c.dataset.borough===borough.value);let affordable=local.filter(c=>c.dataset.type==='meal'&&+c.dataset.max<10).length;document.querySelector('#gap').innerHTML='<h3>Explore potential access gaps</h3><p>'+borough.value+': '+affordable+' sample prepared-meal listings under $10 out of '+local.length+' sample food listings. '+(affordable===0?'No qualifying prepared meals are included in this demo selection.':'Some qualifying prepared meals appear in this demo selection.')+' This is a prototype coverage indicator, not evidence of actual food access.</p>';document.querySelectorAll('.pin').forEach(p=>p.classList.toggle('selected',p.dataset.borough===borough.value));};
+buttons.forEach(b=>b.addEventListener('click',()=>{buttons.forEach(x=>x.classList.remove('active'));b.classList.add('active');filter=b.dataset.filter;update()}));borough.addEventListener('change',update);search.addEventListener('input',update);document.querySelectorAll('.pin').forEach(p=>p.addEventListener('click',()=>{borough.value=p.dataset.borough;update();document.querySelector('#mapInfo').textContent=p.dataset.borough+' selected. Explore the sample options below.';document.querySelector('#places').scrollIntoView({behavior:'smooth'})}));
+document.querySelector('#copyAsk').addEventListener('click',async()=>{const msg='Dear NYC policymakers, please study and pilot targeted commercial rent stabilization for independent food businesses and incentives for nutritious meals under $10. Publish neighborhood food-access data and evaluate affordability and business retention. Thank you.';try{await navigator.clipboard.writeText(msg);document.querySelector('#copyStatus').textContent='Message copied.'}catch(e){document.querySelector('#copyStatus').textContent=msg}});update();
+
+const $=id=>document.getElementById(id), money=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2});
+function extra(){let b=+$('budget').value;$('budgetValue').textContent='$'+b;cards.forEach(c=>{c.querySelector('.price-meter i').style.width=Math.min(100,+c.dataset.max/b*100)+'%'});$('compare').replaceChildren();['Manhattan','Bronx','Brooklyn','Queens','Staten Island'].forEach(name=>{let local=cards.filter(c=>c.dataset.borough===name&&c.dataset.type==='meal'), n=local.filter(c=>+c.dataset.max<=b).length;let row=document.createElement('div');row.className='compare-row';row.innerHTML='<button type="button">'+name+'</button><div class="compare-track"><div class="compare-fill" style="width:0%"></div></div><span>'+n+'/'+local.length+'</span>';row.querySelector('button').onclick=()=>{borough.value=name;update();extra();$('places').scrollIntoView({behavior:'smooth'})};$('compare').append(row);requestAnimationFrame(()=>row.querySelector('.compare-fill').style.width=(local.length?n/local.length*100:0)+'%')})}
+$('budget').addEventListener('input',()=>{update();extra()});$('sortPrice').addEventListener('change',()=>{let sorted=[...cards];if($('sortPrice').value!=='original')sorted.sort((a,b)=>(+a.dataset.max-+b.dataset.max)*($('sortPrice').value==='low'?1:-1));sorted.forEach(c=>$('cards').append(c))});extra();
+function animate(v){cancelAnimationFrame(v.raf);v.classList.remove('live');void v.offsetWidth;v.classList.add('live');let out=v.querySelector('.big-number'), end=v.dataset.display;if(matchMedia('(prefers-reduced-motion: reduce)').matches){out.textContent=end;return}let start=performance.now();function frame(t){let p=Math.min(1,(t-start)/1200),e=1-Math.pow(1-p,3);out.textContent=p===1?end:end.replace(/\d+/g,n=>Math.round(+n*e));if(p<1)v.raf=requestAnimationFrame(frame)}v.raf=requestAnimationFrame(frame)}
+let observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){animate(e.target);observer.unobserve(e.target)}}),{threshold:.2});document.querySelectorAll('.viz').forEach(v=>{observer.observe(v);v.querySelector('.replay').onclick=()=>animate(v)});
+function scenario(){let r=+$('rent').value,i=+$('increase').value,p=+$('mealPrice').value,sub=+$('subsidy').value; $('rentLabel').textContent=money(r);$('increaseLabel').textContent=i+'%';$('newRent').textContent=money(r*(1+i/100));$('savings').textContent=money(r*Math.max(0,i-5)/100*12);$('mealLabel').textContent=money(p);$('subLabel').textContent=money(sub);let f=Math.max(0,p-sub);$('finalPrice').textContent=money(f);$('mealResult').textContent=f<10?'This scenario meets the under-$10 price target.':'This scenario does not meet the under-$10 price target.'}['rent','increase','mealPrice','subsidy'].forEach(id=>$(id).addEventListener('input',scenario));scenario();
+
+// Research-section interactions: reveal, count-up, and accessible chart lightbox.
+(() => {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const revealItems = document.querySelectorAll('#evidence .reveal');
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          const number = entry.target.querySelector('[data-count]');
+          if (number && !number.dataset.done) {
+            number.dataset.done = 'true';
+            const target = Number(number.dataset.count);
+            const decimals = Number(number.dataset.decimals || 0);
+            const start = performance.now();
+            const duration = 1100;
+            const tick = now => {
+              const progress = Math.min((now - start) / duration, 1);
+              const eased = 1 - Math.pow(1 - progress, 3);
+              number.textContent = (target * eased).toLocaleString('en-US', {
+                minimumFractionDigits: decimals, maximumFractionDigits: decimals
+              });
+              if (progress < 1) requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
+          }
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {threshold: 0.18});
+    revealItems.forEach(item => observer.observe(item));
+  } else {
+    revealItems.forEach(item => {
+      item.classList.add('is-visible');
+      const number = item.querySelector('[data-count]');
+      if (number) number.textContent = Number(number.dataset.count).toLocaleString('en-US', {
+        minimumFractionDigits: Number(number.dataset.decimals || 0),
+        maximumFractionDigits: Number(number.dataset.decimals || 0)
+      });
+    });
+  }
+
+  const lightbox = document.getElementById('chart-lightbox');
+  const lightboxImage = lightbox.querySelector('img');
+  const closeButton = lightbox.querySelector('.lightbox-close');
+  let previousFocus = null;
+  document.querySelectorAll('[data-zoom]').forEach(button => {
+    button.addEventListener('click', () => {
+      const source = document.getElementById(button.dataset.zoom);
+      if (!source) return;
+      previousFocus = document.activeElement;
+      lightboxImage.src = source.src;
+      lightboxImage.alt = source.alt;
+      lightbox.hidden = false;
+      closeButton.focus();
+      document.body.style.overflow = 'hidden';
+    });
+  });
+  const closeLightbox = () => {
+    lightbox.hidden = true;
+    lightboxImage.removeAttribute('src');
+    document.body.style.overflow = '';
+    if (previousFocus) previousFocus.focus();
+  };
+  closeButton.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', event => {
+    if (event.target === lightbox) closeLightbox();
+  });
+  document.addEventListener('keydown', event => {
+    if (!lightbox.hidden && event.key === 'Escape') closeLightbox();
+  });
+})();
+
+
+// Interactive chart controls and accessible tooltips.
+(() => {
+  const tooltip = document.getElementById('chart-tooltip');
+  if (!tooltip) return;
+  const showTip = (target, clientX, clientY) => {
+    const parts = (target.dataset.tip || '').split('|');
+    if (!parts[0]) return;
+    tooltip.innerHTML = '<strong>' + parts[0] + '</strong>' +
+      parts.slice(1).map(part => '<div>' + part.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])) + '</div>').join('');
+    tooltip.hidden = false;
+    const x = Math.min((clientX || 0) + 14, window.innerWidth - 280);
+    const y = Math.min((clientY || 0) + 14, window.innerHeight - 120);
+    tooltip.style.left = Math.max(8, x) + 'px';
+    tooltip.style.top = Math.max(8, y) + 'px';
+  };
+  const hideTip = () => { tooltip.hidden = true; };
+  document.querySelectorAll('.data-chart [data-tip]').forEach(mark => {
+    mark.addEventListener('pointerenter', e => showTip(mark, e.clientX, e.clientY));
+    mark.addEventListener('pointermove', e => showTip(mark, e.clientX, e.clientY));
+    mark.addEventListener('pointerleave', hideTip);
+    mark.addEventListener('focus', () => {
+      const r = mark.getBoundingClientRect();
+      showTip(mark, r.left + r.width / 2, r.top + r.height / 2);
+    });
+    mark.addEventListener('blur', hideTip);
+    mark.addEventListener('click', e => {
+      const r = mark.getBoundingClientRect();
+      showTip(mark, e.clientX || r.left + r.width / 2, e.clientY || r.top + r.height / 2);
+    });
+    mark.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        const r = mark.getBoundingClientRect();
+        showTip(mark, r.left + r.width / 2, r.top + r.height / 2);
+      }
+      if (e.key === 'Escape') hideTip();
+    });
+  });
+
+  document.querySelectorAll('.series-toggle').forEach(button => {
+    button.addEventListener('click', () => {
+      const series = document.querySelector('.' + button.dataset.series + '-series');
+      const active = button.classList.toggle('is-active');
+      button.setAttribute('aria-pressed', String(active));
+      series.classList.toggle('is-hidden', !active);
+    });
+  });
+
+  const insight = document.getElementById('borough-insight');
+  const boroughButtons = document.querySelectorAll('.borough-chip');
+  const boroughBars = document.querySelectorAll('.borough-bar');
+  const insights = {
+    'all': 'The Bronx has the highest rate shown: 22.6%, compared with the citywide average of 16.8%.',
+    'Bronx': 'Bronx: 22.6% — the highest rate shown, 5.8 percentage points above the citywide average.',
+    'Brooklyn': 'Brooklyn: 17.1% — 0.3 percentage points above the citywide average.',
+    'Manhattan': 'Manhattan: 16.5% — 0.3 percentage points below the citywide average.',
+    'Queens': 'Queens: 14.1% — 2.7 percentage points below the citywide average.',
+    'Staten Island': 'Staten Island: 12.5% — the lowest rate shown, 4.3 percentage points below the citywide average.'
+  };
+  const selectBorough = name => {
+    boroughButtons.forEach(button => {
+      const active = button.dataset.borough === name;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+    boroughBars.forEach(bar => {
+      const active = name === 'all' || bar.dataset.borough === name;
+      bar.classList.toggle('is-selected', name !== 'all' && active);
+      bar.classList.toggle('is-muted', !active);
+    });
+    insight.textContent = insights[name] || insights.all;
+  };
+  boroughButtons.forEach(button => button.addEventListener('click', () => selectBorough(button.dataset.borough)));
+  boroughBars.forEach(bar => {
+    const choose = () => selectBorough(bar.dataset.borough);
+    bar.addEventListener('click', choose);
+    bar.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(); }
+    });
+  });
+})();
+
+</script></body></html>
